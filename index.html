@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Website pribadi Putra Eka Ananda, mahasiswa S1 Manajemen Universitas Pamulang.">
+  <title>Putra Eka Ananda — Personal Portfolio</title>
+  <style>
+    :root {
+      --paper: #f5f0e7;
+      --ink: #202a35;
+      --muted: #68717a;
+      --orange: #e56b3f;
+      --orange-soft: #f4d7c8;
+      --blue: #254d66;
+      --line: #ded7cb;
+      --white: #fffdf8;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, "Segoe UI", Arial, sans-serif;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
+    .topline { height: 7px; background: var(--orange); }
+    header { border-bottom: 1px solid var(--line); background: rgba(245,240,231,.94); }
+    nav { min-height: 82px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .brand { font-weight: 900; letter-spacing: .12em; font-size: .88rem; }
+    .brand span { color: var(--orange); }
+    .links { display: flex; gap: 26px; list-style: none; color: var(--muted); font-size: .88rem; }
+    .links a:hover { color: var(--orange); }
+    .hero { padding: 92px 0 105px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 65px; align-items: center; }
+    .kicker { color: var(--orange); font-size: .76rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { font: 700 clamp(3.2rem, 7vw, 6.2rem)/.98 var(--serif); letter-spacing: -.055em; margin: 20px 0 25px; }
+    h1 em { color: var(--orange); font-weight: 400; }
+    .intro { max-width: 560px; color: var(--muted); font-size: 1.05rem; }
+    .hero-actions { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+    .button { display: inline-block; padding: 12px 20px; border: 1px solid var(--ink); font-size: .86rem; font-weight: 750; transition: .2s; }
+    .button.fill { background: var(--ink); color: var(--white); }
+    .button:hover { transform: translateY(-3px); }
+    .portrait {
+      position: relative; min-height: 440px; background: var(--orange-soft);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      border-radius: 48% 48% 8px 8px;
+    }
+    .portrait::before { content: ""; position: absolute; width: 310px; height: 310px; border: 1px solid rgba(32,42,53,.22); border-radius: 50%; }
+    .portrait::after { content: ""; position: absolute; width: 245px; height: 245px; border: 1px solid rgba(32,42,53,.18); border-radius: 50%; }
+    .initials { z-index: 1; font: 700 6rem var(--serif); color: var(--blue); letter-spacing: -.1em; }
+    .portrait-note { position: absolute; z-index: 2; bottom: 25px; right: 25px; background: var(--white); padding: 11px 15px; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+    section { padding: 82px 0; scroll-margin-top: 20px; }
+    .section-top { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 35px; }
+    .section-top h2 { font: 700 clamp(2.3rem, 5vw, 4rem)/1 var(--serif); letter-spacing: -.04em; margin-top: 9px; }
+    .section-top p { color: var(--muted); max-width: 390px; font-size: .94rem; }
+    .about { background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 55px; align-items: start; }
+    .about-label { border-left: 4px solid var(--orange); padding: 5px 0 5px 18px; color: var(--blue); font: italic 1.35rem/1.5 var(--serif); }
+    .about-copy { color: var(--muted); }
+    .details { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line); margin-top: 28px; }
+    .detail { padding: 16px 10px 14px 0; border-bottom: 1px solid var(--line); }
+    .detail small { display: block; color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; }
+    .detail strong { font-size: .95rem; }
+    .education { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.edu-card {
+  background: var(--blue);
+  color: var(--white);
+  padding: 30px;
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 5px;
+}
+
+.edu-card.secondary {
+  background: #e9e1d4;
+  color: var(--ink);
+}
+
+.edu-card .date {
+  color: #f5b69b;
+  font-size: .75rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.edu-card.secondary .date {
+  color: var(--orange);
+}
+    .edu-card h3 { font: 700 1.8rem/1.15 var(--serif); margin: 18px 0 8px; }
+    .edu-card p { opacity: .78; font-size: .9rem; }
+    .hobbies { background: #e9e1d4; }
+    .hobby-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .hobby { padding: 25px 22px; background: var(--white); border-top: 4px solid var(--orange); min-height: 210px; }
+    .hobby .num { color: var(--orange); font: italic 1.6rem var(--serif); }
+    .hobby h3 { font: 700 1.45rem var(--serif); margin: 17px 0 8px; }
+    .hobby p { color: var(--muted); font-size: .88rem; }
+    .quote-panel { background: var(--orange); color: #271f1a; padding: 55px; position: relative; }
+    .quote-panel .kicker { color: #fff5ed; }
+    .quote-panel blockquote { font: 700 clamp(1.8rem, 4vw, 3.3rem)/1.2 var(--serif); max-width: 850px; margin-top: 17px; }
+    .quote-panel p { margin-top: 20px; font-size: .9rem; opacity: .8; }
+    .contact { background: var(--white); }
+    .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; }
+    .contact-note { font: 700 2rem/1.2 var(--serif); max-width: 420px; }
+    .contact-list { border-top: 1px solid var(--line); }
+    .contact-row { padding: 15px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 15px; }
+    .contact-row span { color: var(--muted); font-size: .82rem; }
+    .contact-row a { color: var(--orange); font-weight: 700; overflow-wrap: anywhere; text-align: right; }
+    footer { background: var(--ink); color: #d5d9dc; padding: 25px 0; font-size: .82rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 20px; }
+    @media (max-width: 760px) {
+      nav { align-items: flex-start; flex-direction: column; justify-content: center; padding: 15px 0; gap: 8px; }
+      .links { width: 100%; gap: 18px; overflow-x: auto; padding-bottom: 4px; white-space: nowrap; }
+      .hero { grid-template-columns: 1fr; padding: 65px 0 75px; gap: 35px; }
+      .portrait { min-height: 330px; }
+      .section-top { display: block; }
+      .section-top p { margin-top: 15px; }
+      .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 25px; }
+      .hobby-grid { grid-template-columns: 1fr; }
+      .education { grid-template-columns: 1fr; }
+      section { padding: 65px 0; }
+      .quote-panel { padding: 32px 25px; }
+    }
+    @media (max-width: 450px) {
+      .wrap { width: calc(100% - 30px); }
+      .details { grid-template-columns: 1fr; }
+      footer .wrap { flex-direction: column; }
+      .contact-row { flex-direction: column; gap: 3px; }
+      .contact-row a { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#home">PEA<span> / </span>PORTFOLIO</a>
+      <ul class="links">
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#about">Profil</a></li>
+        <li><a href="#education">Pendidikan</a></li>
+        <li><a href="#hobbies">Minat</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="home">
+      <div>
+        <div class="kicker">A little introduction</div>
+        <h1>Putra Eka<br><em>Ananda.</em></h1>
+        <p class="intro">
+          Mahasiswa S1 Manajemen yang percaya bahwa setiap pengalaman adalah kesempatan
+          untuk belajar. Sedang membangun langkah, memperluas wawasan, dan menemukan
+          potensi diri untuk masa depan.
+        </p>
+        <div class="hero-actions">
+          <a class="button fill" href="#about">Lihat Profil</a>
+          <a class="button" href="#contact">Kontak Saya ↗</a>
+        </div>
+      </div>
+      <div class="portrait" aria-label="Inisial Putra Eka Ananda">
+        <div class="initials">PEA</div>
+        <div class="portrait-note">Student · Management</div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap">
+        <div class="section-top">
+          <div><div class="kicker">01 / About</div><h2>Mengenal Putra</h2></div>
+          <p>Ruang singkat untuk mengenal latar belakang, karakter, dan hal yang sedang saya perjuangkan.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-label">“Belajar hari ini, berkembang untuk hari esok.”</div>
+          <div>
+            <p class="about-copy">
+              Halo! Saya Putra Eka Ananda, seorang mahasiswa S1 Manajemen di Universitas
+              Pamulang. Saya senang mengeksplorasi hal baru, bertukar ide, dan mendapatkan
+              pengalaman yang bisa membantu saya berkembang. Saya juga berusaha menjadi
+              pribadi yang lebih disiplin, bertanggung jawab, dan terbuka terhadap masukan.
+            </p>
+            <div class="details">
+              <div class="detail"><small>Nama lengkap</small><strong>Putra Eka Ananda</strong></div>
+              <div class="detail"><small>Status</small><strong>Mahasiswa</strong></div>
+              <div class="detail"><small>Program studi</small><strong>S1 Manajemen</strong></div>
+              <div class="detail"><small>Universitas</small><strong>Universitas Pamulang</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="wrap">
+        <div class="section-top">
+          <div><div class="kicker">02 / Education</div><h2>Perjalanan Pendidikan</h2></div>
+          <p>Setiap tahap pendidikan menjadi bagian dari proses membentuk diri dan merancang masa depan.</p>
+        </div>
+        <div class="education">
+  <article class="edu-card">
+    <div class="date">Saat ini</div>
+    <div>
+      <h3>Universitas Pamulang</h3>
+      <p>
+        S1 Manajemen<br>
+        2025–Sekarang
+      </p>
+    </div>
+  </article>
+
+  <article class="edu-card secondary">
+    <div class="date">Pendidikan sebelumnya</div>
+    <div>
+      <h3>SMK TI Bina Citra Informatika Purwokerto</h3>
+      <p>
+        TKJ (Teknik Komputer dan Jaringan)<br>
+        2022–2025
+      </p>
+    </div>
+  </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="hobbies" id="hobbies">
+      <div class="wrap">
+        <div class="section-top">
+          <div><div class="kicker">03 / Interests</div><h2>Di Luar Kelas</h2></div>
+          <p>Beberapa aktivitas dan ketertarikan yang mengisi waktu luang saya.</p>
+        </div>
+        <div class="hobby-grid">
+          <article class="hobby"><div class="num">01</div><h3>Musik</h3><p>Mendengarkan berbagai genre musik untuk menemani aktivitas dan mencari suasana baru.</p></article>
+          <article class="hobby"><div class="num">02</div><h3>Olahraga</h3><p>Menikmati aktivitas olahraga sebagai cara menjaga kesehatan dan mengisi waktu luang.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="goals">
+      <div class="wrap">
+        <div class="quote-panel">
+          <div class="kicker">04 / Future plans</div>
+          <blockquote>“Tidak harus menjadi yang paling cepat, yang penting terus bergerak dan berkembang.”</blockquote>
+          <p>Target saya adalah menyelesaikan kuliah dengan baik, meningkatkan kemampuan komunikasi dan kepemimpinan, serta membangun karier di bidang manajemen atau bisnis.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="section-top">
+          <div><div class="kicker">05 / Get in touch</div><h2>Mari Terhubung</h2></div>
+        </div>
+        <div class="contact-inner">
+          <div class="contact-note">Punya ide, pertanyaan, atau sekadar ingin menyapa?</div>
+          <div class="contact-list">
+            <div class="contact-row"><span>Email</span><a href="mailto:putraekaananda17@gmail.com">putraekaananda17@gmail.com</a></div>
+            <div class="contact-row"><span>Instagram</span><a href="https://instagram.com/333ptr_/" target="_blank" rel="noopener">@333ptr_</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>© <span id="year"></span> Putra Eka Ananda</span><span>Personal portfolio · Keep growing.</span></div></footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
